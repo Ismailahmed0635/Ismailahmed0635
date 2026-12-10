@@ -1,0 +1,27 @@
+name: Daily Auto Commit
+
+on:
+  schedule:
+    - cron: '0 0 * * *' # প্রতিদিন রাত ১২টায় (UTC) রান হবে
+  workflow_dispatch: # ম্যানুয়ালি রান করার জন্য
+
+permissions:
+  contents: write # ফাইল পুশ করার পারমিশন
+
+jobs:
+  auto-commit:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v3
+      
+      - name: Update file with date
+        run: echo "Last active: $(date)" >> activity-log.txt
+          
+      - name: Commit and push changes
+        run: |
+          git config --global user.name "Ismailahmed0635"
+          git config --global user.email "mdismailahmedmd@gmail.com" # <--- এখানে আপনার GitHub ইমেইল দিন
+          git add activity-log.txt
+          git commit -m "Automated daily update"
+          git push
