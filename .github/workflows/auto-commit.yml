@@ -2,11 +2,11 @@ name: Daily Auto Commit
 
 on:
   schedule:
-    - cron: '0 0 * * *' # প্রতিদিন রাত ১২টায় (UTC) রান হবে
-  workflow_dispatch: # ম্যানুয়ালি রান করার জন্য
+    - cron: '0 0 * * *'
+  workflow_dispatch:
 
 permissions:
-  contents: write # ফাইল পুশ করার পারমিশন
+  contents: write
 
 jobs:
   auto-commit:
@@ -21,7 +21,7 @@ jobs:
       - name: Commit and push changes
         run: |
           git config --global user.name "Ismailahmed0635"
-          git config --global user.email "mdismailahmedmd@gmail.com" # <--- এখানে আপনার GitHub ইমেইল দিন
+          git config --global user.email "mdisMailahmedmd@gmail.com"
           git add activity-log.txt
           git commit -m "Automated daily update"
           git push
