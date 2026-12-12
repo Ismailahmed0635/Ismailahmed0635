@@ -27,7 +27,7 @@ based_in:  Dhaka, Bangladesh
 focus:     Next.js · React · Python · AI Automation
 learning:  AI Integration & scalable system design
 open_to:   Open Source Web & AI collaborations
-contact:   YOUR-EMAIL@gmail.com
+contact:   mmdismailahmedm06@gmail.com
 ```
 
 - 🔭 Currently building **AI-powered web solutions** as a freelancer
